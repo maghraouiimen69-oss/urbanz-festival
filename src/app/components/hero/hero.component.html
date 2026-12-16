@@ -1,0 +1,30 @@
+﻿<section class="hero" id="accueil" aria-label="Accueil URBAN'Z">
+  <div class="hero-media" aria-hidden="true">
+    <img [ngSrc]="content.hero.backgroundImage" [alt]="content.hero.backgroundAlt" fill priority class="hero-bg-image" sizes="100vw" />
+    <div class="hero-overlay"></div>
+    <div class="hero-overlay-bottom"></div>
+  </div>
+  <div class="container hero-content">
+    <p class="hero-kicker reveal"><span class="kicker-line" aria-hidden="true"></span><span class="kicker-text">{{ content.brand.name }} FESTIVAL</span></p>
+    <h1 class="hero-title reveal">
+      <span class="hero-line">{{ content.hero.line1 }}</span>
+      <span class="hero-line">{{ content.hero.line2 }}<span class="accent-pink">{{ content.hero.line2Accent }}</span></span>
+    </h1>
+    <p class="hero-description reveal">{{ content.hero.description }}</p>
+    <p class="hero-description hero-description-secondary reveal">{{ content.hero.description2 }}</p>
+    <div class="hero-meta reveal" aria-label="Date et lieu">
+      <span class="meta-item meta-date">{{ content.hero.date }}</span>
+      <span class="meta-separator" aria-hidden="true">·</span>
+      <span class="meta-item meta-location">{{ content.hero.location }}</span>
+    </div>
+    <div class="hero-actions reveal">
+      <a class="btn btn-primary" [href]="'#' + content.hero.ctaPrimary.anchor" (click)="scrollTo($event, content.hero.ctaPrimary.anchor)">{{ content.hero.ctaPrimary.label }}</a>
+      <a class="btn btn-outline" [href]="'#' + content.hero.ctaSecondary.anchor" (click)="scrollTo($event, content.hero.ctaSecondary.anchor)">{{ content.hero.ctaSecondary.label }}</a>
+    </div>
+    <p class="hero-tagline reveal"><span class="tagline-mark" aria-hidden="true">//</span> {{ content.hero.tagline }}</p>
+  </div>
+  <a class="scroll-hint" href="#festival" aria-label="Défiler vers la section Le Festival" (click)="scrollTo($event, 'festival')">
+    <span class="scroll-hint-text">SCROLL</span>
+    <span class="scroll-hint-line" aria-hidden="true"></span>
+  </a>
+</section>

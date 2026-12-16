@@ -1,0 +1,28 @@
+﻿<section class="section festival" id="festival" aria-labelledby="festival-title">
+  <div class="container festival-layout">
+    <div class="festival-media reveal">
+      <div class="media-frame">
+        <img [ngSrc]="content.festival.image" [alt]="content.festival.imageAlt" fill class="festival-image" sizes="(max-width: 900px) 100vw, 45vw" />
+        <div class="media-tag" aria-hidden="true">URBAN CULTURE</div>
+      </div>
+    </div>
+    <div class="festival-content reveal">
+      <p class="section-label"><span class="label-index">02</span>{{ content.festival.label }}</p>
+      <h2 class="section-title" id="festival-title">{{ content.festival.title }} <span class="accent-pink">{{ content.festival.titleAccent }}</span></h2>
+      <p class="section-intro">{{ content.festival.intro1 }}</p>
+      <p class="section-intro">{{ content.festival.intro2 }}</p>
+      <div class="vision-block">
+        <h3 class="block-title">{{ content.festival.visionTitle }}</h3>
+        <p class="vision-text">{{ content.festival.visionText }}</p>
+      </div>
+      <div class="values-block">
+        <h3 class="block-title">{{ content.festival.valuesTitle }}</h3>
+        <ul class="values-list" aria-label="Nos valeurs">
+          @for (value of content.festival.values; track value) {
+            <li class="value-chip"><span class="chip-dot" aria-hidden="true"></span>{{ value }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

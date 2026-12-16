@@ -1,0 +1,25 @@
+﻿<header class="site-header" [class.scrolled]="scrolled">
+  <div class="header-inner">
+    <a class="brand" href="#accueil" aria-label="URBAN'Z - retour à l'accueil" (click)="scrollTo($event, 'accueil')">
+      <img [ngSrc]="content.brand.logo" [alt]="content.brand.logoAlt" width="56" height="56" class="brand-logo" priority />
+      <span class="brand-name">URBAN<span class="brand-accent">'Z</span></span>
+    </a>
+    <div class="header-right">
+      <span class="official-badge"><span class="badge-dot" aria-hidden="true"></span>{{ content.brand.badge }}</span>
+      <button class="menu-toggle" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen" aria-controls="main-nav" [attr.aria-label]="menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'">
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+        <span class="menu-bar" aria-hidden="true"></span>
+      </button>
+      <nav id="main-nav" class="main-nav" [class.open]="menuOpen" aria-label="Navigation principale">
+        <ul class="nav-list">
+          @for (item of content.nav; track item.anchor) {
+            <li>
+              <a class="nav-link" [href]="'#' + item.anchor" [class.active]="activeSection === item.anchor" [attr.aria-current]="activeSection === item.anchor ? 'true' : null" (click)="scrollTo($event, item.anchor)">{{ item.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>

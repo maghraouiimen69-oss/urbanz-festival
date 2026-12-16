@@ -1,0 +1,62 @@
+﻿/* ===========================
+   URBAN'Z — Styles globaux
+   Palette issue du logo
+   =========================== */
+:root {
+  --bg: #0a0a0a;
+  --bg-elevated: #141414;
+  --bg-card: #1a1a1a;
+  --bg-card-hover: #222222;
+  --lime: #b5d334;
+  --pink: #de2f6b;
+  --white: #f5f5f2;
+  --muted: #b8b8b3;
+  --line: rgba(255, 255, 255, 0.12);
+  --font-display: 'Anton', Impact, 'Arial Black', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 18px;
+  --radius-sm: 10px;
+  --transition: 220ms ease;
+  --container: 1180px;
+  --header-height: 78px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
+body { margin: 0; font-family: var(--font-body); background: var(--bg); color: var(--white); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+p, h1, h2, h3, h4, h5, h6 { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+table { border-collapse: collapse; width: 100%; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+.skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 10000; }
+.skip-link:focus { position: fixed; left: 16px; top: 16px; width: auto; height: auto; padding: 12px 20px; background: var(--lime); color: #0a0a0a; font-weight: 700; border-radius: 8px; outline: 3px solid var(--white); }
+.container { width: min(100% - 48px, var(--container)); margin-inline: auto; }
+.section { padding: 88px 0; position: relative; }
+.section-label { display: inline-block; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--lime); margin-bottom: 14px; }
+.section-label .label-index { color: var(--pink); margin-right: 10px; }
+.section-title { font-family: var(--font-display); font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 0.95; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 28px; text-wrap: balance; }
+.section-title .accent-pink { color: var(--pink); }
+.section-title .accent-lime { color: var(--lime); }
+.section-intro { font-size: 1.05rem; color: var(--muted); max-width: 720px; line-height: 1.8; }
+.section-intro + .section-intro { margin-top: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 30px; font-size: 0.9rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px; border: 2px solid transparent; transition: transform var(--transition), background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition); cursor: pointer; white-space: nowrap; min-height: 52px; }
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(0); }
+.btn-primary { background: var(--pink); color: #fff; box-shadow: 0 8px 28px rgba(222, 47, 107, 0.3); }
+.btn-primary:hover { background: #e84a82; box-shadow: 0 12px 34px rgba(222, 47, 107, 0.42); }
+.btn-outline { background: transparent; color: var(--white); border-color: var(--white); }
+.btn-outline:hover { background: var(--white); color: #0a0a0a; }
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .btn, .btn:hover, .btn:active { transform: none; transition: none; }
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+@media (max-width: 768px) {
+  .section { padding: 64px 0; }
+  .container { width: min(100% - 40px, var(--container)); }
+}

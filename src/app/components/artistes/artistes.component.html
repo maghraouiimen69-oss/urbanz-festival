@@ -1,0 +1,25 @@
+﻿<section class="section artistes" id="artistes" aria-labelledby="artistes-title">
+  <div class="container">
+    <div class="artistes-header reveal">
+      <p class="section-label"><span class="label-index">05</span>{{ content.artistes.label }}</p>
+      <h2 class="section-title" id="artistes-title">MEET THE <span class="accent-lime">ARTISTS.</span></h2>
+      <p class="section-intro">{{ content.artistes.intro1 }}</p>
+      <p class="section-intro">{{ content.artistes.intro2 }}</p>
+    </div>
+    <div class="artists-grid">
+      @for (artist of content.artistes.items; track artist.name) {
+        <article class="artist-card reveal">
+          <div class="artist-media">
+            <img [ngSrc]="artist.image" [alt]="artist.alt" fill class="artist-image" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+            <div class="artist-media-overlay" aria-hidden="true"></div>
+          </div>
+          <div class="artist-body">
+            <p class="artist-origin">{{ artist.origin }}</p>
+            <h3 class="artist-name">{{ artist.name }}</h3>
+            <p class="artist-description">{{ artist.description }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

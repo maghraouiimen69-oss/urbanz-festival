@@ -1,0 +1,43 @@
+﻿<section class="section activites" id="activites" aria-labelledby="activites-title">
+  <div class="container">
+    <div class="activites-header reveal">
+      <p class="section-label"><span class="label-index">04</span>{{ content.activites.label }}</p>
+      <h2 class="section-title" id="activites-title">FEEL THE <span class="accent-pink">ENERGY.</span></h2>
+      <p class="section-intro">Danse, street art, musique et performances : plongez dans l'univers URBAN'Z.</p>
+    </div>
+    <div class="activities-grid">
+      @for (activity of content.activites.items; track activity.title; let i = $index) {
+        <article class="activity-card reveal" [class.activity-card-wide]="!!activity.gallery">
+          <div class="activity-media">
+            @if (activity.gallery && activity.gallery.length > 0) {
+              <div class="slider" aria-label="Galerie Live Performances">
+                @for (slide of activity.gallery; track slide.image; let s = $index) {
+                  @if (currentSlide === s) {
+                    <img [ngSrc]="slide.image" [alt]="slide.alt" fill class="activity-image" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 100vw, 66vw" />
+                  }
+                }
+                <div class="activity-overlay"></div>
+                <div class="slider-controls">
+                  <button type="button" class="slider-btn" (click)="prevSlide()" aria-label="Photo précédente"><span aria-hidden="true">&#8592;</span></button>
+                  <button type="button" class="slider-btn" (click)="nextSlide()" aria-label="Photo suivante"><span aria-hidden="true">&#8594;</span></button>
+                </div>
+                <div class="slider-dots" aria-label="Sélection de photo">
+                  @for (slide of activity.gallery; track slide.image; let s = $index) {
+                    <button type="button" class="slider-dot" [class.active]="currentSlide === s" (click)="goToSlide(s)" [attr.aria-label]="'Afficher la photo ' + (s + 1)" [attr.aria-pressed]="currentSlide === s"></button>
+                  }
+                </div>
+              </div>
+            } @else {
+              <img [ngSrc]="activity.image" [alt]="activity.alt" fill class="activity-image" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+              <div class="activity-overlay"></div>
+            }
+          </div>
+          <div class="activity-content">
+            <p class="activity-index" aria-hidden="true">0{{ i + 1 }}</p>
+            <h3 class="activity-title">{{ activity.title }}</h3>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

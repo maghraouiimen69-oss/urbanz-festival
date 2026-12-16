@@ -1,0 +1,21 @@
+﻿<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="footer-brand-link" href="#accueil" (click)="scrollToTop($event)" aria-label="Retour en haut de la page">
+        <img [ngSrc]="content.brand.logo" [alt]="content.brand.logoAlt" width="72" height="72" class="footer-logo" />
+        <span class="footer-brand-name">URBAN<span class="brand-accent">'Z</span></span>
+      </a>
+      <p class="footer-tagline">{{ content.brand.tagline }}</p>
+    </div>
+    <div class="footer-socials" aria-label="Réseaux sociaux">
+      <a class="footer-social-link" [href]="'mailto:' + content.contact.email" aria-label="Envoyer un e-mail à URBAN'Z">E-MAIL</a>
+      @for (social of content.contact.socials; track social.label) {
+        <a class="footer-social-link" [href]="social.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="social.label + ' URBAN\'Z (ouvre un nouvel onglet)'">{{ social.label | uppercase }}</a>
+      }
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">{{ content.footer.copyright }}</p>
+      <p class="footer-disclaimer">{{ content.footer.disclaimer }}</p>
+    </div>
+  </div>
+</footer>

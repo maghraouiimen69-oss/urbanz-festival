@@ -1,0 +1,31 @@
+﻿<section class="section infos" id="infos" aria-labelledby="infos-title">
+  <div class="container">
+    <div class="infos-header reveal">
+      <p class="section-label"><span class="label-index">06</span>{{ content.infos.label }}</p>
+      <h2 class="section-title" id="infos-title">PLAN YOUR <span class="accent-pink">VISIT.</span></h2>
+    </div>
+    <div class="infos-layout">
+      <div class="info-cards reveal">
+        <article class="info-card"><p class="info-card-label">DATES</p><p class="info-card-value">{{ content.infos.dates }}</p></article>
+        <article class="info-card"><p class="info-card-label">LIEU</p><p class="info-card-value">{{ content.infos.lieu }}</p><p class="info-card-note">{{ content.infos.lieuNote }}</p></article>
+        <article class="info-card"><p class="info-card-label">HORAIRES</p><p class="info-card-value">{{ content.infos.horaires }}</p></article>
+        <article class="info-card info-card-note-card"><p class="info-card-label">À SAVOIR</p><p class="info-note-text">{{ content.infos.note }}</p></article>
+      </div>
+      <div class="prices-card reveal">
+        <div class="prices-head"><p class="info-card-label">ENTRÉE</p><h3 class="prices-title">Tarifs</h3></div>
+        <div class="table-wrap">
+          <table class="prices-table">
+            <caption class="sr-only">Tarifs d'entrée du festival URBAN'Z</caption>
+            <thead><tr><th scope="col">Formule</th><th scope="col" class="price-col">Tarif</th></tr></thead>
+            <tbody>
+              @for (item of content.infos.prices; track item.label) {
+                <tr><td class="price-label">{{ item.label }}</td><td class="price-value">{{ item.price }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="prices-footnote">Paiement sur place (selon conditions de l'événement).</p>
+      </div>
+    </div>
+  </div>
+</section>
