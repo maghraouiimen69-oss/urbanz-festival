@@ -7,7 +7,7 @@
     <div class="infos-layout">
       <div class="info-cards reveal">
         <article class="info-card"><p class="info-card-label">DATES</p><p class="info-card-value">{{ content.infos.dates }}</p></article>
-        <article class="info-card"><p class="info-card-label">LIEU</p><p class="info-card-value">{{ content.infos.lieu }}</p><p class="info-card-note">{{ content.infos.lieuNote }}</p></article>
+        <article class="info-card"><p class="info-card-label">LIEU</p><p class="info-card-value">{{ content.infos.lieu }}</p>@if (content.infos.lieuNote) { <p class="info-card-note">{{ content.infos.lieuNote }}</p> }</article>
         <article class="info-card"><p class="info-card-label">HORAIRES</p><p class="info-card-value">{{ content.infos.horaires }}</p></article>
         <article class="info-card info-card-note-card"><p class="info-card-label">À SAVOIR</p><p class="info-note-text">{{ content.infos.note }}</p></article>
       </div>
@@ -29,3 +29,4 @@
     </div>
   </div>
 </section>
+

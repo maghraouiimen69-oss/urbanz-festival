@@ -152,7 +152,7 @@ export const CONTENT: SiteContent = {
     title: "PLAN YOUR VISIT.",
     dates: "11, 12 et 13 août 2027",
     lieu: "La Marsa, Tunis",
-    lieuNote: "Adresse exacte à confirmer.",
+    lieuNote: "",
     horaires: "14h00 — 22h00",
     prices: [
       { label: "Pass 1 jour", price: "10 DT" },
@@ -180,3 +180,4 @@ export const CONTENT: SiteContent = {
     disclaimer: "Projet académique, événement fictif.",
   },
 };
+
