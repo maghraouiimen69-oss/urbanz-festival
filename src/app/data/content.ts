@@ -180,4 +180,3 @@ export const CONTENT: SiteContent = {
     disclaimer: "Projet académique, événement fictif.",
   },
 };
-
